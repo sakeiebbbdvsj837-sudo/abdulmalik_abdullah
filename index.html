@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإعلامي الحربي عبدالملك العبدالله</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --deep: #0a0a0f;
+      --dark: #111118;
+      --panel: #16161f;
+      --border: rgba(201,168,76,0.25);
+      --text: #e8e4d8;
+      --muted: #7a7060;
+      --red: #9b2020;
+      --red-bright: #c0392b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* === NOISE TEXTURE === */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* === HERO === */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 10%, rgba(155,32,32,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 55%),
+        linear-gradient(180deg, #0a0a0f 0%, #12100a 100%);
+      z-index: 0;
+    }
+
+    /* Decorative lines */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, var(--gold) 40%, transparent);
+      opacity: 0.15;
+    }
+
+    .flag-strip {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #007a3d 33.3%, #fff 33.3% 66.6%, #ce1126 66.6%);
+      opacity: 0.7;
+    }
+
+    .star-row {
+      position: absolute;
+      top: 12px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 2;
+    }
+    .star-row span { color: #c9a84c; font-size: 14px; opacity: 0.7; }
+
+    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 300;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 0.8s forwards;
+    }
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: '';
+      height: 1px;
+      width: 100px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .divider-ornament::after { background: linear-gradient(90deg, var(--gold), transparent); }
+    .divider-ornament span { color: var(--gold); font-size: 1.2rem; }
+
+    .hero-dates {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 1s forwards;
+    }
+    .date-badge {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+    }
+    .date-badge strong { display: block; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.15em; margin-bottom: 2px; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s 1.6s forwards;
+    }
+    .scroll-hint span { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--muted); }
+    .scroll-arrow { width: 1px; height: 40px; background: linear-gradient(180deg, var(--gold), transparent); animation: scrollPulse 1.8s ease-in-out infinite; }
+
+    /* === NAV === */
+    nav {
+      position: sticky;
+      top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* === SECTIONS === */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    .section-line {
+      height: 2px;
+      width: 60px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 2.5rem;
+      margin-right: auto;
+      margin-left: 0;
+    }
+
+    /* === BIO === */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 700px) { .bio-grid { grid-template-columns: 1fr; } }
+
+    .bio-text { font-size: 1.05rem; line-height: 1.95; color: #c8c4b8; }
+    .bio-text p { margin-bottom: 1.2rem; }
+
+    .bio-highlight {
+      background: rgba(201,168,76,0.07);
+      border-right: 3px solid var(--gold);
+      padding: 1.2rem 1.5rem;
+      border-radius: 2px;
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row .lbl { color: var(--muted); font-size: 0.8rem; }
+    .info-row .val { color: var(--gold-light); font-weight: 600; }
+
+    /* === TIMELINE === */
+    #timeline { background: linear-gradient(180deg, var(--dark) 0%, var(--deep) 100%); }
+
+    .timeline-wrap { position: relative; }
+
+    .timeline-spine {
+      position: absolute;
+      right: 50%;
+      transform: translateX(50%);
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--gold) 0%, rgba(201,168,76,0.1) 100%);
+    }
+    @media (max-width: 700px) {
+      .timeline-spine { right: auto; left: 20px; transform: none; }
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      margin-bottom: 3rem;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .tl-item.visible { opacity: 1; transform: translateY(0); }
+
+    .tl-item:nth-child(even) .tl-content-right { order: -2; text-align: right; }
+    .tl-item:nth-child(even) .tl-content-left { order: 2; text-align: left; }
+
+    .tl-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .tl-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--deep);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+      flex-shrink: 0;
+    }
+    .tl-dot.red {
+      background: var(--red-bright);
+      box-shadow: 0 0 0 4px rgba(192,57,43,0.25);
+    }
+
+    .tl-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+      position: relative;
+    }
+    .tl-card:hover { border-color: var(--gold); }
+    .tl-year {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .tl-title { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .tl-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    .tl-content-left { padding-left: 1.5rem; }
+    .tl-content-right { padding-right: 1.5rem; }
+    .tl-empty { }
+
+    @media (max-width: 700px) {
+      .tl-item {
+        grid-template-columns: 40px 1fr;
+      }
+      .tl-content-right, .tl-content-left { padding: 0 0 0 1rem !important; text-align: right !important; }
+      .tl-empty { display: none; }
+      .tl-item:nth-child(even) .tl-content-right { order: 0; }
+      .tl-item:nth-child(even) .tl-content-left { order: 0; }
+    }
+
+    /* === ACHIEVEMENTS === */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .achievement-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .achievement-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+      border-radius: 8px 0 0 8px;
+    }
+    .achievement-card.red::before { background: var(--red-bright); }
+    .achievement-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+    .ach-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .ach-title { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+    .ach-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    /* === QUOTE BANNER === */
+    .quote-banner {
+      background: linear-gradient(135deg, rgba(155,32,32,0.15), rgba(201,168,76,0.07));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 8px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      margin: 3rem 0;
+    }
+    .quote-banner blockquote {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      line-height: 1.7;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .quote-banner cite {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: normal;
+      letter-spacing: 0.1em;
+    }
+
+    /* === GALLERY === */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr 1fr; } }
+
+    .gallery-item {
+      aspect-ratio: 1;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 2.5rem;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      padding: 1rem;
+      text-align: center;
+    }
+    .gallery-item:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+    .gallery-item p { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+
+    /* === VICTORY === */
+    .victory-section {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .victory-icon { font-size: 5rem; margin-bottom: 1.5rem; animation: float 3s ease-in-out infinite; }
+    .victory-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    .victory-text { max-width: 600px; margin: 0 auto 2rem; color: var(--muted); line-height: 1.8; font-size: 1.05rem; }
+
+    .victory-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .v-badge {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 2;
+      position: relative;
+      z-index: 1;
+    }
+    footer .footer-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="flag-strip"></div>
+  <div class="star-row">
+    <span>★</span><span>★</span>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">الإعلامي الحربي الميداني</p>
+    <h1 class="hero-name">عبدالملك العبدالله</h1>
+    <p class="hero-title">صوت الثورة السورية · شاهد على التاريخ</p>
+
+    <div class="divider-ornament"><span>✦</span></div>
+
+    <div class="hero-dates">
+      <div class="date-badge">
+        <strong>بداية التغطية</strong>
+        2011م
+      </div>
+      <div class="date-badge">
+        <strong>امتداد المسيرة</strong>
+        أكثر من عقد ونصف
+      </div>
+      <div class="date-badge">
+        <strong>الهدف</strong>
+        النصر والحرية
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>تمرير للأسفل</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#bio">نبذة عنه</a>
+  <a href="#timeline">المسيرة الزمنية</a>
+  <a href="#achievements">الإنجازات</a>
+  <a href="#gallery">لحظات ميدانية</a>
+  <a href="#victory">النصر</a>
+</nav>
+
+<!-- BIO -->
+<section id="bio">
+  <p class="section-label">من هو</p>
+  <h2 class="section-title">الإعلامي <span>عبدالملك العبدالله</span></h2>
+  <div class="section-line"></div>
+
+  <div class="bio-grid">
+    <div>
+      <div class="bio-highlight">
+        "حين صمتت الأقلام خوفاً، رفع الكاميرا وخاطر بروحه ليوصل الحقيقة إلى العالم."
+      </div>
+      <div class="bio-text">
+        <p>
+          منذ اندلاع شرارة الثورة السورية عام 2011م، كان الإعلامي الحربي عبدالملك العبدالله في قلب الأحداث، يتنقل بين ميادين المواجهة ومخيمات النازحين والمدن المحاصرة، حاملاً كاميرته سلاحاً للحقيقة في وجه آلة الإعلام المضلل.
+        </p>
+        <p>
+          عُرف بجرأته الاستثنائية في الاقتراب من خطوط الجبهة، وبقدرته الفريدة على نقل المشهد الميداني بدقة وأمانة، مما جعله مرجعاً موثوقاً لمتابعي الشأن السوري على الصعيدين العربي والدولي.
+        </p>
+        <p>
+          جمع عبدالملك بين الصحافة الميدانية والتحليل الاستراتيجي، رصد عشرات المعارك، وأجرى آلاف التقارير من داخل المناطق الساخنة، ووثّق شهادات المقاتلين والمدنيين في أحلك اللحظات.
+        </p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div style="font-size:0.75rem; letter-spacing:0.2em; color:var(--muted); margin-bottom:0.5rem;">بطاقة تعريفية</div>
+      <div class="info-row">
+        <span class="lbl">الاختصاص</span>
+        <span class="val">الإعلام الحربي الميداني</span>
+      </div>
+      <div class="info-row">
+        <span class="lbl">بداية التغطية</span>
+        <span class="val">2011م — بداية الثورة</span>
+      </div>
+      <div class="info-row">
+        <span class="lbl">المنطقة الجغرافية</span>
+        <span class="val">سوريا وما حولها</span>
+      </div>
+      <div class="info-row">
+        <span class="lbl">نوع التغطية</span>
+        <span class="val">ميدانية · تحليلية · توثيقية</span>
+      </div>
+      <div class="info-row">
+        <span class="lbl">اللغة</span>
+        <span class="val">العربية</span>
+      </div>
+      <div class="info-row">
+        <span class="lbl">الهدف</span>
+        <span class="val">الحرية والنصر لسوريا</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="background:var(--dark); max-width:100%; padding: 5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">المسيرة عبر الزمن</p>
+    <h2 class="section-title">من <span>شرارة الثورة</span> إلى النصر</h2>
+    <div class="section-line"></div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-spine"></div>
+
+      <!-- 2011 -->
+      <div class="tl-item">
+        <div class="tl-content-left tl-card">
+          <div class="tl-year">2011</div>
+          <div class="tl-title">🔥 انطلاق الثورة السورية</div>
+          <div class="tl-desc">يلتحق بتغطية الاحتجاجات الشعبية منذ أولى المظاهرات، مخاطراً بسلامته لتوثيق المشهد من الميدان.</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot red"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <!-- 2012 -->
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-content-right tl-card">
+          <div class="tl-year">2012</div>
+          <div class="tl-title">📡 التغطية العسكرية المتخصصة</div>
+          <div class="tl-desc">يتخصص في الإعلام الحربي ويبدأ تغطية المواجهات المسلحة بأسلوب ميداني احترافي يتجاوز الخطوط الحمراء التقليدية.</div>
+        </div>
+      </div>
+
+      <!-- 2013 -->
+      <div class="tl-item">
+        <div class="tl-content-left tl-card">
+          <div class="tl-year">2013</div>
+          <div class="tl-title">⚔️ معارك حلب وحصارها</div>
+          <div class="tl-desc">يرافق المقاتلين في خطوط التماس داخل مدينة حلب، ويوثّق مآسي الحصار وبطولات المدافعين عن المدينة.</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <!-- 2015 -->
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot red"></div></div>
+        <div class="tl-content-right tl-card">
+          <div class="tl-year">2015</div>
+          <div class="tl-title">✈️ التدخل الروسي — تغطية مكثفة</div>
+          <div class="tl-desc">يواجه مرحلة بالغة الخطورة مع تصاعد الضربات الجوية، ويصل لمناطق مستهدفة قبل ساعات من وصول المراسلين الدوليين.</div>
+        </div>
+      </div>
+
+      <!-- 2017 -->
+      <div class="tl-item">
+        <div class="tl-content-left tl-card">
+          <div class="tl-year">2017</div>
+          <div class="tl-title">🏙️ تحرير مدن الشمال السوري</div>
+          <div class="tl-desc">تقارير حية من داخل مدن محررة، يرسم صورة متكاملة للواقع العسكري والإنساني بأسلوبه التحليلي المتميز.</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <!-- 2019 -->
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-content-right tl-card">
+          <div class="tl-year">2019</div>
+          <div class="tl-title">📰 التوثيق والأرشفة الإعلامية</div>
+          <div class="tl-desc">يبدأ مشروعاً توثيقياً لتأريخ الثورة إعلامياً، يجمع فيه آلاف التقارير والشهادات لصون الذاكرة السورية.</div>
+        </div>
+      </div>
+
+      <!-- 2024 -->
+      <div class="tl-item">
+        <div class="tl-content-left tl-card">
+          <div class="tl-year">2024</div>
+          <div class="tl-title">🌅 فجر التحرر وعمليات الشمال</div>
+          <div class="tl-desc">يتابع ميدانياً العمليات الكبرى في الشمال السوري، واصفاً كل تفصيل بدقة الخبير الاستراتيجي ومصداقية الشاهد العيان.</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot red"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <!-- النصر -->
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot" style="background:#f0d060; box-shadow: 0 0 0 6px rgba(240,208,96,0.3); width:20px; height:20px;"></div></div>
+        <div class="tl-content-right tl-card" style="border-color: var(--gold);">
+          <div class="tl-year" style="color:var(--gold-light);">النصر 🏆</div>
+          <div class="tl-title">🕊️ سوريا الحرة</div>
+          <div class="tl-desc">بعد سنوات من التضحية والمثابرة، يكون شاهداً وراوياً للحظة النصر التي ظل يحلم بتوثيقها منذ 2011.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">على مدى أعوام</p>
+  <h2 class="section-title">إنجازات <span>ميدانية</span> لا تُحصى</h2>
+  <div class="section-line"></div>
+
+  <div class="quote-banner">
+    <blockquote>
+      "الكاميرا في يد الصادق أقوى من كل سلاح — فهي توثّق للتاريخ ما يحاول الظالم إخفاءه."
+    </blockquote>
+    <cite>— عبدالملك العبدالله</cite>
+  </div>
+
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="ach-icon">📹</div>
+      <div class="ach-title">آلاف التقارير الميدانية</div>
+      <div class="ach-desc">تغطية مستمرة لأكثر من عقد، رصد خلالها عشرات المعارك والعمليات العسكرية من داخل الميدان مباشرةً.</div>
+    </div>
+    <div class="achievement-card red">
+      <div class="ach-icon">🎯</div>
+      <div class="ach-title">التحليل الاستراتيجي</div>
+      <div class="ach-desc">ربط المشهد الميداني بالتحليل السياسي والعسكري المعمق، مقدماً رؤية شاملة يصعب الحصول عليها من مصدر واحد.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-icon">🗺️</div>
+      <div class="ach-title">تغطية جغرافية واسعة</div>
+      <div class="ach-desc">جاب أرجاء سوريا من الشمال إلى الجنوب، من إدلب إلى درعا، ومن الرقة إلى ريف دمشق، دون توقف.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-icon">🕊️</div>
+      <div class="ach-title">توثيق الشهادات الإنسانية</div>
+      <div class="ach-desc">حفظ للتاريخ شهادات آلاف المدنيين والمقاتلين، وأعطى صوتاً لمن لا صوت لهم في أحلك الأوقات.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-icon">📡</div>
+      <div class="ach-title">سبق إعلامي متكرر</div>
+      <div class="ach-desc">كثيراً ما سبق الوكالات الدولية الكبرى في نقل الأخبار العاجلة من الميدان، مستنداً لشبكة علاقاته الواسعة.</div>
+    </div>
+    <div class="achievement-card red">
+      <div class="ach-icon">🏅</div>
+      <div class="ach-title">الأمانة والمصداقية</div>
+      <div class="ach-desc">بنى سمعة راسخة على الدقة والموضوعية في زمن طغى فيه الإعلام المضلل، مما جعله مرجعاً لا غنى عنه.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background: var(--dark); max-width:100%; padding: 5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">لحظات خالدة</p>
+    <h2 class="section-title">من <span>أرشيف</span> الثورة</h2>
+    <div class="section-line"></div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">📻<p>إذاعة حية من خط الجبهة</p></div>
+      <div class="gallery-item">🏚️<p>توثيق مناطق التدمير</p></div>
+      <div class="gallery-item">🚑<p>مرافقة الكوادر الطبية</p></div>
+      <div class="gallery-item">🎙️<p>مقابلات مع المقاتلين</p></div>
+      <div class="gallery-item">🌙<p>تقارير ليلية من الميدان</p></div>
+      <div class="gallery-item">🏴<p>لحظة رفع رايات النصر</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VICTORY -->
+<section id="victory" class="victory-section" style="max-width:100%; padding: 6rem 2rem;">
+  <div style="max-width:860px; margin:0 auto; text-align:center;">
+    <div class="victory-icon">🌟</div>
+    <h2 class="victory-title">من الثورة إلى النصر</h2>
+    <p class="victory-text">
+      بعد سنوات من العطاء والتضحية والمواجهة، يقف عبدالملك العبدالله شاهداً على مسيرة شعب أبى الاستسلام. كل تقرير بثّه، وكل صورة التقطها، وكل شهادة سجّلها — كانت لبنة في صرح الحقيقة التي لا يمكن إسكاتها.
+    </p>
+    <div class="victory-badges">
+      <span class="v-badge">🇸🇾 سوريا الحرة</span>
+      <span class="v-badge">✊ صوت الثورة</span>
+      <span class="v-badge">📖 ذاكرة التاريخ</span>
+      <span class="v-badge">🕊️ من أجل الكرامة</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">الإعلامي الحربي عبدالملك العبدالله</div>
+  <div>شاهد على الثورة السورية · من 2011 حتى النصر</div>
+  <div style="margin-top:1rem; color: var(--border);">✦ لا يُنسى من كتب الحقيقة بدمه ✦</div>
+</footer>
+
+<script>
+  // Intersection observer for timeline items
+  const items = document.querySelectorAll('.tl-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(i => observer.observe(i));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id], .victory-section');
+  const navLinks = document.querySelectorAll('nav a');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--gold)';
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
